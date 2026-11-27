@@ -57,7 +57,7 @@ annira-linux/
 ## Contribution
 
 See at: [CONTRIBUTING.md](CONTRIBUTING.md).
-Reporting bug: [Issues](https://github.com/TEN_BAN/annira-linux/issues) or "anrepotree@gmail.com"
+Reporting bug: [Issues](https://github.com/theguynamedHoang/annira/issues) or "anrepotree@gmail.com"
 
 ## License
 
