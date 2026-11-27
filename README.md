@@ -4,7 +4,7 @@ Annira Linux is a Linux Distro based on Debian sid
 
 Right now, Annira Linux will officialy be a OffV (Official Version) after Patch v1.10.
 
-Annira Linux PatchV1.10, cuz no OffV yet
+Annira Linux PatchV1.10 screenshot, cuz no OffV yet
 ![Screenshot in a VM](docs/screenshot.png)
 
 ## Feature
