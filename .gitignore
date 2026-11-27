@@ -1,0 +1,6 @@
+# Build output
+iso/
+iso.d/
+rootfs/
+log/
+SHA256SUMS
