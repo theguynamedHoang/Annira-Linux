@@ -31,13 +31,15 @@ Reminder: ARM64 is NOT supported yet.
 
 ## Download
 
-Download the ISO file at: [Releases](https://github.com/theguynamedHoang/annira/release)
+Download the ISO file at: [Releases](https://github.com/theguynamedHoang/Annira-Linux/release)
 
 Check the ISO file:
 
 ```bash
 sha256sum -c SHA256SUMS
 ```
+
+[Installation Guide](docs/INSTALLATION_GUIDE.md)
 
 ## Build from source
 
@@ -57,7 +59,7 @@ annira-linux/
 ## Contribution
 
 See at: [CONTRIBUTING.md](CONTRIBUTING.md).
-Reporting bug: [Issues](https://github.com/TEN_BAN/annira-linux/issues) or "anrepotree@gmail.com"
+Reporting bug: [Issues](https://github.com/theguynamedHoang/Annira-Linux/issues) or "anrepotree@gmail.com"
 
 ## License
 
