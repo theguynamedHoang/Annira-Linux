@@ -4,7 +4,7 @@ Annira Linux is a Linux Distro based on Debian sid
 
 Right now, Annira Linux will officialy be a OffV (Official Version) after Patch v1.10.
 
-Annira Linux PatchV1.10 screenshot, cuz no OffV yet
+Annira Linux screenshot:
 ![Screenshot in a VM](docs/screenshot.png)
 
 ## Feature
@@ -32,7 +32,7 @@ Reminder: ARM64 is NOT supported yet.
 
 ## Download
 
-Download the ISO file at: [Releases](https://github.com/theguynamedHoang/annira/release)
+Download the ISO file at: [Releases](https://github.com/theguynamedHoang/Annira-Linux/release)
 
 Check the ISO file:
 
@@ -48,17 +48,17 @@ Yeah..., sorry but I didn't planning to making this but, if this repository reac
 
 ```
 annira-linux/
-├── scripts/     # script build
-├── config/      # cấu hình, danh sách package
-├── overlay/     # file đè lên hệ thống
-├── branding/    # logo, wallpaper
-└── docs/        # tài liệu
+├── scripts/
+├── config/
+├── overlay/
+├── branding/
+└── docs/
 ```
 
 ## Contribution
 
 See at: [CONTRIBUTING.md](CONTRIBUTING.md).
-Reporting bug: [Issues](https://github.com/theguynamedHoang/annira/issues) or "anrepotree@gmail.com"
+Reporting bug: [Issues](https://github.com/theguynamedHoang/Annira-Linux/issues) or "anrepotree@gmail.com"
 
 ## License
 
