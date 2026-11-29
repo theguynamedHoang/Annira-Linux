@@ -4,6 +4,7 @@ Annira Linux is a Linux Distro based on Debian sid
 
 Right now, Annira Linux will officialy be a OffV (Official Version) after Patch v1.10.
 
+Annira Linux screenshot:
 ![Screenshot in a VM](docs/screenshot.png)
 
 ## Feature
@@ -49,11 +50,11 @@ Yeah..., sorry but I didn't planning to making this but, if this repository reac
 
 ```
 annira-linux/
-├── scripts/     # script build
-├── config/      # cấu hình, danh sách package
-├── overlay/     # file đè lên hệ thống
-├── branding/    # logo, wallpaper
-└── docs/        # tài liệu
+├── scripts/
+├── config/
+├── overlay/
+├── branding/
+└── docs/
 ```
 
 ## Contribution
