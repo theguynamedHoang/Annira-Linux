@@ -273,7 +273,7 @@ To entering to the new system's enviroment, tools and configurations for the nex
 arch-chroot -S /mnt /bin/bash
 ```
 
-Reminder: tools cannot be used inside of chroot
+Reminder: Some tools cannot be used inside of chroot
 
 ### 2.3 Time
 
