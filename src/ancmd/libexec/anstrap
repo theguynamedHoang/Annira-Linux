@@ -1,0 +1,60 @@
+#!/bin/bash
+set -euo pipefail
+
+[ "${ANCMD_RUN:-}" = 1 ] || { echo "Please using command via: ancmd" >&2; exit 1; }
+
+usage() {
+    cat <<'EOF'
+Usage: ancmd --bootstrap -d <Distro> -s <Suite> -t <Target> [Mirror]
+
+  -d, --distro   debian | ubuntu
+  -s, --suite    sid, stable, bookworm, noble...
+  -t, --target   Target directory (Example: /mnt)
+  mirror         Mirror, based on what distro it is
+
+Example:
+  ancmd --bootstrap -d debian -s sid -t /mnt http://deb.debian.org/debian
+EOF
+}
+
+distro="" suite="" target="" mirror=""
+
+while [ $# -gt 0 ]; do
+    case $1 in
+        -d|--distro) distro=${2:-}; shift 2 || true ;;
+        -s|--suite)  suite=${2:-};  shift 2 || true ;;
+        -t|--target) target=${2:-}; shift 2 || true ;;
+        -h|--help)   usage; exit 0 ;;
+        -*) echo "Unknown option: $1" >&2; usage >&2; exit 1 ;;
+        *)  mirror=$1; shift ;;
+    esac
+done
+
+[ -n "$distro" ] || { echo "missing: -d" >&2; usage >&2; exit 1; }
+[ -n "$suite" ]  || { echo "missing: -s" >&2; usage >&2; exit 1; }
+[ -n "$target" ] || { echo "missing: -t" >&2; usage >&2; exit 1; }
+
+[ "$EUID" -eq 0 ] || exec sudo env ANCMD_RUN=1 "$0" -d "$distro" -s "$suite" -t "$target" ${mirror:+"$mirror"}
+
+command -v debootstrap >/dev/null || {
+    echo "Package debootstrap was not found. Install: sudo apt install debootstrap" >&2
+    exit 1
+}
+
+case $distro in
+    debian) : "${mirror:=http://deb.debian.org/debian}" ;;
+    ubuntu) : "${mirror:=http://archive.ubuntu.com/ubuntu}" ;;
+    *) echo "Invalid distro: $distro" >&2; exit 1 ;;
+esac
+
+mkdir -p "$target"
+if [ -n "$(ls -A "$target" 2>/dev/null)" ]; then
+    echo "Warning: $target not blank." >&2
+    read -rp "Is it okay? [y/N] " ans
+    [ "$ans" = "y" ] || exit 1
+fi
+mountpoint -q "$target" || echo "Warning: $target is not a mountpoint." >&2
+
+echo ">> debootstrap $distro/$suite -> $target"
+debootstrap --variant=minbase "$suite" "$target" "$mirror"
+echo ">> Done"

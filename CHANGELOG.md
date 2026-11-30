@@ -1,11 +1,18 @@
 # Changelog
 
-Every change of Annira Linux will be wrote here.
+User-facing changes to Annira Linux are recorded here.
 Format according to: [Keep a Changelog](https://keepachangelog.com/vi/1.1.0/)
 
-## [Not releasing yet]
+## [Unreleased]
 
-### The things we need to do for OffV version
-- The first official release (Codename: Nogiru Xenus)
-- Fix existing bugs and issues
-- Writing down Installation guide
+### Added
+- Published the custom Ancmd component source.
+
+### Fixed
+- Corrected the Ancmd bootstrap help example and version identifier.
+- Added the Ancmd help entry for deleting a user account.
+- Replaced the stale ISO checksum with the digest recorded for the official release asset.
+
+### Documentation
+- Corrected the download, checksum, and manual installation instructions.
+- Fixed repository links and clarified which source is available.

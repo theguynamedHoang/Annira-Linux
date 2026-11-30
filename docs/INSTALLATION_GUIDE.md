@@ -3,38 +3,38 @@
 ## 1. Requirements
 
 - CPU: 64-bit, AMD64
-- RAM: At least 2GB of Ram
-- Hard drive: At leasr 15GB of free space
+- RAM: At least 2 GB
+- Disk: At least 15 GB of free space
 - USB: 8GB or Larger
 - A good internet connection
 
 ## 2. Download ISO file and check
 
-Download 'annira-linux-offvX.X-nogira-xenus-amd64.iso' and 'SHA256SUMS' from [Release](https://github.com/theguynamedHoang/Annira-Linux/releases/tag/offv-release)
+Download `annira-linux-offv1.0-nogiru-xenus-amd64.iso` from [GitHub Releases](https://github.com/theguynamedHoang/Annira-Linux/releases), and download [`SHA256SUMS`](../SHA256SUMS) from this repository. Put both files in the same directory.
 
-Check:
+Verify the ISO on Linux:
 
 ```bash
-sha256sum -c SHA256SUMS --ignore-missing
+sha256sum -c SHA256SUMS
 ```
 
-Result should be 'OK' or somethings simillar. If it show 'FAILED', please redownload it.
+The result should be `OK`. If it reports `FAILED`, download the ISO again.
 
 On Windows (PowerShell):
 
 ```powershell
-Get-FileHash .\annira-linux-offvX.X-nogiru-xenus-amd64.iso -Algorithm SHA256
+Get-FileHash .\annira-linux-offv1.0-nogiru-xenus-amd64.iso -Algorithm SHA256
 ```
 
-Compare the result with the 'SHA256SUMS' file contents.
+Compare the `Hash` value with the digest before the filename in `SHA256SUMS`.
 
 ## 3. Preparing a USB
 
-### Easiest method: use the currently tool with UI
+### Easiest method: use a graphical tool
 - **Every platform:** [Balena Etcher](https://etcher.balena.io) or [Ventoy](https://www.ventoy.net)
 - **Windows:** [Rufus](https://rufus.ie) (use **DD Image** mode if asked)
 - **Fedora:** Fedora Media Writer
-- **Linux:** You can use 'dd' command to write the image
+- **Linux:** Use the `dd` command to write the image
 
 Make sure you selected the correct drive. All data on it will be erased.
 
@@ -55,10 +55,10 @@ sync
 ## 4. Boot from USB
 
 1. Plug in the USB drive and restart your computer.
-2. Boot into UEFI entry menu right after it booted up
-3. Select USB Drive that contain ISO File.
+2. Open the firmware boot menu during startup.
+3. Select the USB drive containing the ISO.
 
-**Secure Boot:** [Annira Linux didn't support Secure Boot yet]
+**Secure Boot:** Annira Linux does not currently support Secure Boot.
 
 ## 5. Boot menu
 
@@ -72,11 +72,13 @@ or
 
 Live login: user 'root', no password.
 
-## 6. Installation step
+## 6. Manual installation
 
-## 1. Pre-installation
+These steps copy the running live system to the target disk. Double-check the disk and partition names before formatting; formatting erases their contents.
 
-### 1.1. Set the console keyboard layout and font
+### 6.1. Prepare the live system
+
+#### Set the console keyboard layout and font
 
 Default console keymap is US (en_US.UTF-8). Available layout can be listed with:
 
@@ -96,7 +98,7 @@ Console fonts are located in /usr/share/kbd/consolefonts/ and can likewise be se
 setfont ter-132b
 ```
 
-### 1.2 Verify boot mode
+#### Verify boot mode
 
 To verify boot mode, do:
 
@@ -108,37 +110,29 @@ cat /sys/firmware/efi/fw_platform_size
 - If the command returns '32' - the system is booted in UEFI mode and has a 32-bit UEFI.
 - If it returns 'No such file or directory' - the system might be booted in BIOS or Legacy mode.
 
-### 1.3 Connect to the Internet
+#### Connect to the Internet
 
-to set up a network connection in Live System, go through the following steps:
+To set up a network connection in the live system, follow these steps:
 
-1. Ensure your network interface is listed and enable, for example with ip-link:
+1. Check that your network interface is listed:
 
 ```bash
 ip link
 ```
 
-2. Connect Internet using nmtui.
-
-Annira Linux has already integrated 'nmtui' for easier internet connection
-
-To enable 'nmtui', do in your console:
+2. Connect to the internet with `nmtui`:
 
 ```bash
 nmtui
 ```
 
-2.2. After that, locate option 'Activate a connection' 
-
-2.3. Locating to Wifi, choose your wifi and connect it with your wifi password.
-
-2.4. Quit 'nmtui' and test the network:
+Choose **Activate a connection**, select your Wi-Fi network, and enter its password. Quit `nmtui` and check the connection:
 
 ```bash
 ping -c 3 google.com
 ```
 
-### 1.4. Partition the disks
+### 6.2. Partition the disk
 
 When recognized by the live system, disks are assigned to a block device such as /dev/sda, /dev/nvme0n1 or /dev/mmcblk0. To identify these devices, you can use
 
@@ -154,7 +148,7 @@ Results ending in rom, loop or airootfs may be ignored. mmcblk* devices ending i
 
 If the disk won't show up, make sure the disk controller is not RAID mode
 
-Use a partition tool like 'cfdisk' to modify partition tables. For example with /dev/sda:
+Use a partition tool like `cfdisk` to modify the partition table. Replace `/dev/sda` with the correct disk after checking `lsblk`:
 
 ```bash
 cfdisk /dev/sda
@@ -162,16 +156,16 @@ cfdisk /dev/sda
 
 Example layout (/dev/sda)
 
-UEFI:
+UEFI (mount the EFI system partition at `/boot/efi`):
 ```bash
-Mount point 	Partition 	        Partition type 	        Suggested size
+Mount point     Partition               Partition type          Suggested size
 
-/boot 	        /dev/efi_partition 	EFI system partition 	1 GiB
+/boot/efi       /dev/efi_partition     EFI system partition   512 MiB–1 GiB
 [SWAP] 	        /dev/swap_partition 	Linux swap 	        At least 4 GiB
 /               /dev/root_partition 	Linux x86-64 root (/) 	Remainder of the device. At least 15–32 GiB. 
 ```
 
-BIOS:
+BIOS with an MBR partition table:
 ```bash
 Mount point     Partition               Partition type          Suggested size
 
@@ -179,7 +173,9 @@ Mount point     Partition               Partition type          Suggested size
 /               /dev/root_partition     Linux x86-64 root (/)   Remainder of the device. At least 15–32 GiB.
 ```
 
-### 1.5. Format the partition 
+For BIOS booting from a GPT disk, also create an unformatted 1 MiB BIOS boot partition. Do not mount it.
+
+### 6.3. Format and mount the partitions
 
 Once the partitions have been created, each newly created partition must be formatted with an appropriate file system. 
 
@@ -195,36 +191,33 @@ If you created a partition for swap, do:
 mkswap /dev/swap_partition
 ```
 
-For EFI partition, do:
+For the EFI partition on a UEFI install, do:
 
 ```bash
 mkfs.fat -F 32 /dev/efi_partition
 ```
 
-Reminder: Only for UEFI System, If you have a BIOS one, It won't be working.
+Format the EFI partition only when using UEFI. For BIOS, do not create or format an EFI partition.
 
-### 1.6. Install
+### 6.4. Copy the live system
 
-1.6.1. Rsync root system
-
-Use:
+The live system root is `/`. `findmnt` can show its source and filesystem type:
 
 ```bash
 findmnt /
 ```
 
-To Identify where's the root system is. Once, you located it, mount root parttition (/dev/root_partition) to 'mnt':
-
-Mount the EFI partition and enable swap **after** rsync, but **before** generating fstab.
+Create the mount point and mount the root partition:
 
 ```bash
+mkdir -p /mnt
 mount /dev/root_partition /mnt
 ```
 
 After that, with rsync do:
 
 ```bash
-rsync -aAXHv /root_system_directory/ /mnt \
+rsync -aAXHv / /mnt/ \
   --exclude='/dev/*' \
   --exclude='/proc/*' \
   --exclude='/sys/*' \
@@ -240,47 +233,56 @@ rsync -aAXHv /root_system_directory/ /mnt \
   --exclude='/var/tmp/*'
 ```
 
-Once it done, mount EFI Partition and Swapon:
+After copying, mount the EFI partition at `/boot/efi` inside the new system. Skip this for a BIOS install:
 
 (For UEFI System)
 ```bash
-mount /dev/efi_partition /mnt/boot
+mkdir -p /mnt/boot/efi
+mount /dev/efi_partition /mnt/boot/efi
 ```
 
-If you created a sawp partition, enable it with:
+If you created a swap partition, enable it with:
 
 ```bash
 swapon /dev/swap_partition
 ```
 
-## 2. Installation
+### 6.5. Configure `/etc/fstab`
 
-### 2.1. Fstab
-
-For the system to working, you will need to generate an fstab file using a tool called 'genfstab' from arch. For example:
+The current Annira live image includes `genfstab`. Run it from the live system, before entering the chroot, to write UUID-based entries for the mounted partitions:
 
 ```bash
-genfstab -U /mnt >> /mnt/etc/fstab
+genfstab -U /mnt > /mnt/etc/fstab
 ```
 
-Check the result '/mnt/etc/fstab' file, and editing it in case of errors
+If `genfstab` is unavailable, get the partition UUIDs with `blkid` and edit `/mnt/etc/fstab` manually. Remove any live-system entries copied from the ISO and add entries for the installed partitions. Replace the example UUID values with the actual values from `blkid`; omit lines for partitions you did not create.
 
-### 2.2 Chroot
+```fstab
+UUID=<root-partition-UUID> / ext4 defaults 0 1
+UUID=<efi-partition-UUID> /boot/efi vfat umask=0077 0 2
+UUID=<swap-partition-UUID> none swap sw 0 0
+```
 
-To entering to the new system's enviroment, tools and configurations for the next steps as if you were booted into it, do:
+Use the filesystem type you formatted the root partition with. For a BIOS installation, omit the EFI line.
+
+### 6.6. Enter the installed system
+
+Bind the live system's device and process filesystems, then use Debian's `chroot` command:
 
 ```bash
-arch-chroot -S /mnt /bin/bash
+for dir in dev proc sys run; do
+  mount --rbind "/$dir" "/mnt/$dir"
+  mount --make-rslave "/mnt/$dir"
+done
+chroot /mnt /bin/bash
 ```
 
-Reminder: Some tools cannot be used inside of chroot
-
-### 2.3 Time
+### 6.7. Set the time zone
 
 For the correction time, set your localtime by doing:
 
 ```bash
-ln -sf /usr/sahre/zoneinfo/AREA/LOCATION/ /etc/localtime
+ln -sf /usr/share/zoneinfo/AREA/LOCATION /etc/localtime
 ```
 
 After that, run hwclock to generate /etc/adjtime:
@@ -289,45 +291,43 @@ After that, run hwclock to generate /etc/adjtime:
 hwclock --systohc
 ```
 
-### 2.4 Localization
+### 6.8. Set localization
 
-To use the correct region and language specific formatting, edit '/etc/locale.gen and uncomment the UTF-8 locales you will using. Generate the locales by running:
+Edit `/etc/locale.gen` and uncomment the UTF-8 locale you want to use. Generate it with:
 
 ```bash
 locale-gen
 ```
 
-Create the locale.conf file, and set the LANG variable accordingly: 
+Set the `LANG` variable for the installed system:
 
 ```bash
-echo 'LANG=en_US.UTF-8' >> /etc/locale.conf
+update-locale LANG=en_US.UTF-8
 ```
 
-If you set the console keyboard layout, make the changes persistent in vconsole.conf:
+To make the console keyboard layout persistent, run:
 
 ```bash
-echo 'KEYMAP=de-latin1' >> /etc/vconsole.conf
+dpkg-reconfigure keyboard-configuration
 ```
 
-### 2.5 Network configuration
+### 6.9. Set the hostname
 
-To assign a consistent, identifiable name to your system. Adjust hostname file by doing:
+Set a hostname for the installed system:
 
 ```bash
 echo 'yourhostname' > /etc/hostname
 ```
 
-Or you can using 'nmtui' to adjust hostname file
-
-Changing /etc/hostname is not enough, you need to editing the /etc/hosts file to ensure the system working normally
+Also update `/etc/hosts` so the local hostname matches:
 
 ```bash
 nano /etc/hosts
 ```
 
-Locate to '127.0.1.1', change 'annira' to 'yourhostname'.
+Change the name after `127.0.1.1` from `annira` to `yourhostname`.
 
-### 2.6 Initramfs
+### 6.10. Rebuild the initramfs
 
 The files copied by rsync include the initramfs of the live system, which is built to find the ISO. It will not work on your hard drive, so it must be rebuilt for the installed system.
 
@@ -351,9 +351,7 @@ ls /boot
 
 You should see matching `vmlinuz-*` and `initrd.img-*` files.
 
-## 3. User account and root account
-
-### 3.1 Root password
+### 6.11. Set passwords and create a user
 
 To set a password for root user, do:
 
@@ -363,9 +361,7 @@ passwd root
 
 And entering the password
 
-### 3.2 User account and password
-
-If you want a user account, you can create with 'ancmd' command:
+Create a regular user with `ancmd`:
 
 ```bash
 ancmd --adduser yourusername
@@ -377,24 +373,32 @@ And to set a password, do:
 passwd yourusername
 ```
 
-## 4. Bootloader
+### 6.12. Install the bootloader
 
-For example with grub:
+These commands assume GRUB is installed in the target system. If `grub-install` is missing, install the matching Debian GRUB package inside the chroot first.
 
 ```bash
 # UEFI
 grub-install --target=x86_64-efi --efi-directory=/boot/efi --bootloader-id=Annira
 update-grub
 
-# BIOS
+# BIOS (replace /dev/sda with the whole target disk, not a partition)
 grub-install --target=i386-pc /dev/sda
 update-grub
 ```
 
-## 5 Reboot
+### 6.13. Reboot
 
-Exit the chroot enviroment by typing 'exit'
+Exit the chroot:
 
-Manually unmount all the partitions with 'umount -R /mnt'
+```bash
+exit
+```
 
-Finally, restart the machine by typing 'reboot', any partition still mounted will be auto umounted
+If you enabled swap, turn it off, then unmount the target partitions and reboot:
+
+```bash
+swapoff /dev/swap_partition  # omit if you did not create swap
+umount -R /mnt
+reboot
+```

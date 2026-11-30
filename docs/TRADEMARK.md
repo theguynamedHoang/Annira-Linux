@@ -1,10 +1,10 @@
 # Annira Trademark Policy
 
-Last updated: 2026-11-27 10:23 PM
+Last updated: 2026-11-30
 
 "Annira" or "Annira Linux" and the Annira Linux logo, identify the Annira Linux that are owned by Hoang (theguynamedHoang) / Hasoft Co.
 
-The project's source code is released under the [GPL-3.0-or-later](LICENSE). That license does **not** grant any right to use the Annira Marks. Use of the marks is governed by this policy.
+The project's source code is released under the [GPL-3.0-or-later](../LICENSE). That license does **not** grant any right to use the Annira Marks. Use of the marks is governed by this policy.
 
 ## 1. Permitted uses (no permission needed)
 
@@ -34,12 +34,8 @@ You are free to fork and modify the code under the GPL. When you distribute your
 
 Annira Linux is based on Debian. "Debian" and the Debian logos are trademarks of Software in the Public Interest, Inc. This project is not an official Debian product and is not endorsed by Debian. Use of Debian trademarks is subject to [Debian's own policy](https://www.debian.org/trademark).
 
-## 5. Artwork licensing
+## 5. Requests and reports
 
-Wallpapers, icons, and other assets in `branding/` have their own license, stated in `branding/LICENSE`. That license covers copying and modification of the artwork only and does **not** replace this trademark policy.
-
-## 6. Requests and reports
-
-To request use of the Annira Marks beyond what is described above, or to report misuse, contact **[email@your-domain.com]** or open an Issue on this repository.
+To request use of the Annira Marks beyond what is described above, or to report misuse, contact **anrepotree@gmail.com** or open an Issue on this repository.
 
 We may update this policy from time to time. Uses made before an update remain acceptable if they complied with the policy in effect at that time.

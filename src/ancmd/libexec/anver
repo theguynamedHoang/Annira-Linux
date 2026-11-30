@@ -1,0 +1,11 @@
+#!/bin/bash
+set -e
+
+[ "${ANCMD_RUN:-}" = 1 ] || { echo "Please using command via: ancmd" >&2; exit 1; }
+
+ID=$(grep '^ANNIRA_ID=' /etc/os-release | cut -d '"' -f2)
+VER=$(grep '^ANNIRA_VERSION=' /etc/os-release | cut -d '"' -f2)
+echo
+echo "Annira build version: $ID"
+echo "Version: $VER"
+echo

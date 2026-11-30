@@ -1,71 +1,65 @@
-# Description
+# Annira Linux
 
-Annira Linux is a Linux Distro based on Debian sid
+Annira Linux is an AMD64 Linux distribution based on Debian sid/forky.
 
-Right now, Annira Linux will officialy be a OffV (Official Version) after Patch v1.10.
+![Annira Linux running in a virtual machine](docs/screenshot.png)
 
-Annira Linux screenshot:
-![Screenshot in a VM](docs/screenshot.png)
+## Features
 
-## Feature
+- Debian sid/forky base
+- Ancmd, the Annira command-line tool
+- AMD64 support (ARM64 is not currently supported)
 
-- Based on: Debian sid/forky (After PatchV1.8)
-- Ancmd (Annira commands prompt)
-- ISO File: 1.8GB
-- Ram usage: About 400mb of ram usage (running on a VM with 2GB of Ram)
+## Hardware requirements
 
-## Hardware requirement
+### Minimum
 
-Reminder: ARM64 is NOT supported yet.
+- AMD64 CPU
+- 1 GB RAM
+- 15 GB disk space
 
-### Minimum requirement
+### Recommended
 
-- CPU: AMD64
-- Ram: 1GB
-- Disk: 15GB
-
-### Recommended requirement
-
-- CPU: 2 cores or more (AMD64)
-- Ram: 4GB or higher
-- Disk: 25GB or higher
+- 2 or more AMD64 CPU cores
+- 4 GB RAM or more
+- 25 GB disk space or more
 
 ## Download
 
-Download the ISO file at: [Releases](https://github.com/theguynamedHoang/Annira-Linux/release)
-
-Check the ISO file:
+Download the ISO from [GitHub Releases](https://github.com/theguynamedHoang/Annira-Linux/releases) and [`SHA256SUMS`](SHA256SUMS) from this repository. Put both files in the same directory, then verify the ISO with:
 
 ```bash
 sha256sum -c SHA256SUMS
 ```
 
-[Installation Guide](docs/INSTALLATION_GUIDE.md)
+See the [installation guide](docs/INSTALLATION_GUIDE.md).
 
-## Build from source
+## Source code and building
 
-Yeah..., sorry but I didn't planning to making this but, if this repository reached 20 stars, I will show how to build it from source!
+The source for the custom Ancmd component is in [`src/ancmd`](src/ancmd/README.md). This repository does not currently include the scripts and configuration needed to reproduce the complete ISO, so it is not yet a full source build tree.
+
+The generated `rootfs/`, `iso/`, and `iso.d/` directories are build outputs and are intentionally excluded from Git.
 
 ## Repository structure
 
 ```
 annira-linux/
-├── scripts/
-├── config/
-├── overlay/
-├── branding/
-└── docs/
+├── docs/                 # Installation and trademark documentation
+├── src/ancmd/            # Ancmd source
+├── CHANGELOG.md
+├── CONTRIBUTING.md
+├── LICENSE
+└── README.md
 ```
 
-## Contribution
+## Contributing
 
-See at: [CONTRIBUTING.md](CONTRIBUTING.md).
-Reporting bug: [Issues](https://github.com/theguynamedHoang/Annira-Linux/issues) or "anrepotree@gmail.com"
+See [CONTRIBUTING.md](CONTRIBUTING.md). Report bugs through [GitHub Issues](https://github.com/theguynamedHoang/Annira-Linux/issues) or email `anrepotree@gmail.com`.
 
 ## License
 
 - Code: [GPL-3.0-or-later](LICENSE)
-- Logo and Name: [TRADEMARK.md](TRADEMARK.md)
-- Every packages take from Debian keep its own license
+- Name and logo: [Trademark policy](docs/TRADEMARK.md)
+- Third-party packages retain their own licenses.
 
-Annira Linux is based on [Debian](https://www.debian.org). And, Annira Linux is not a official product from Debian.
+Annira Linux is based on [Debian](https://www.debian.org), but it is not an official Debian product.

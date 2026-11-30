@@ -1,0 +1,19 @@
+Usage: ancmd [OPTIONS]
+
+Options:
+	--use-sudo           -  Run the selected ancmd command with sudo
+
+	--conf               -  Edit Annira configuration (sudo may be required)
+	-i  | --info         -  Show user information
+	-v  | --version      -  Show Annira Linux version
+	-h  | --help         -  Show ancmd (Annira commands prompt) commands
+	-ua | --upgrade-all  -  Update and fully upgrade the system
+	-a  | --adduser      -  Add user: ancmd [--use-sudo] --adduser <username>
+	-da | --deluser      -  Delete a user account (keeps the user's home directory)
+	                     -  Usage: ancmd [--use-sudo] --deluser <username>
+
+   *) Long commands:
+	--bootstrap          - Debootstrap, but execute via anstrap
+
+Ancmd commands are intended for Annira Linux.
+Report bugs and issues at anrepotree@gmail.com.

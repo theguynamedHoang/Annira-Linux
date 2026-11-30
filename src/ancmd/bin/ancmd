@@ -1,0 +1,98 @@
+#!/bin/bash
+set -e
+
+if [[ ${1-} == --use-sudo ]]; then
+	shift
+	if (($# == 0)); then
+		echo "Usage: ancmd --use-sudo <command> [arguments...]" >&2
+		exit 2
+	fi
+	SCRIPT_PATH=$(command -v "$0")
+	SCRIPT_PATH=$(readlink -f -- "$SCRIPT_PATH")
+	exec sudo -- "$SCRIPT_PATH" "$@"
+fi
+
+ANCMD_LIBEXEC=/usr/lib/ancmd
+export ANCMD_RUN=1
+
+case "$1" in
+	--conf)
+	   case "$2" in
+		sudoers)
+		   sudo visudo
+		   ;;
+
+		network)
+		   nano /etc/NetworkManager/NetworkManager.conf
+		   ;;
+
+		ancmd)
+		   nano /anbin/ancmd
+		   ;;
+
+		"")
+		   echo "Usage: ancmd --conf [OPTIONS]"
+		   echo ""
+		   ;;
+		*)
+		   echo "Unknown option: $2"
+		   ;;
+	esac
+	;;
+
+	# Long commands
+
+	--bootstrap)
+	   shift
+	   "$ANCMD_LIBEXEC/anstrap" "$@"
+	   ;;
+
+	# Short commands
+
+	--info|-i)
+	   "$ANCMD_LIBEXEC/aninfo"
+	   ;;
+
+	--version|-v)
+	   "$ANCMD_LIBEXEC/anver"
+	   ;;
+
+	--upgrade-all|-ua)
+	   sudo apt update && sudo apt full-upgrade
+	   ;;
+
+	--help|-h)
+	   cat /etc/annira.conf.d/ancmd/ancmd.help
+	   ;;
+
+	--adduser|-a)
+	   shift
+	   if (($# != 1)); then
+	       echo "Usage: ancmd --adduser|-a <username>" >&2
+	       exit 2
+	   fi
+	   useradd -m -G sudo -s /bin/bash -- "$1"
+	   ;;
+
+        --deluser|-da)
+           shift
+           if (($# != 1)); then
+               echo "Usage: ancmd --deluser|-da <username>" >&2
+               exit 2
+           fi
+           userdel -- "$1"
+           ;;
+
+
+    "")
+	echo "ancmd (Annira Commands Prompt)"
+        echo " - Use 'ancmd --help' for ancmd options"
+	echo ""
+        ;;
+
+    *)
+        echo "Unknown option: $1"
+        echo "Use 'ancmd --help' for help."
+        exit 1
+        ;;
+esac

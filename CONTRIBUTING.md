@@ -2,20 +2,20 @@
 
 Thanks for caring about Annira Linux!
 
-## Bugs reporting
+## Reporting bugs
 
 Open [Issue](https://github.com/theguynamedHoang/Annira-Linux/issues) and provide according to the following:
 
-- Annira Linux version (Like: PatchV1.X, OffV1.X)
-- reproduce the error, every single steps
-- Expecting result and actual result
-- Log or screenshot if possible
+- Annira Linux version (for example, PatchV1.X or OffV1.X)
+- Steps to reproduce the error
+- Expected and actual results
+- Logs or a screenshot, if available
 
-Before open a issue, check the issue has been reported yet
+Before opening an issue, check whether it has already been reported.
 
 ## Feature
 
-Open Issue, describe the issue you want to resolve or ideas
+Open an issue to describe the feature or idea.
 
 ## Pull Request
 
@@ -24,23 +24,23 @@ Open Issue, describe the issue you want to resolve or ideas
    ```bash
    git checkout -b fix/<issue-or-feature>
    ```
-3. Change code and **test the build** before sending it
+3. Make the change. For shell scripts, run `shellcheck`; for documentation, check referenced paths and commands. The complete ISO build scripts are not currently in this repository, so a full ISO rebuild cannot be run from this checkout.
 4. Commit with these content under:
    ```
    fix: missing network when boot into live
    feat: add package firefox-esr to default list
    docs: update build instruction
    ```
-5. Push to branch fork and open **Pull Request** to branch 'main'
+5. Push to your fork and open a **pull request** to the `main` branch.
 
 ## Reminder
 
-- Every PR only does one thing
-- Do not commit ISO file, rootfs, build directory (exist in '.gitignore')
-- **Do not change commit password, token, key**
-- Script shell should have '#!/usr/bin/env bash' or '#!/bin/bash' in the first line and can execute with 'shellcheck'
-- Update 'CHANGELOG.md' if have any change that effect to users
+- Keep each pull request focused on one change.
+- Do not commit ISO files, `rootfs/`, or build directories; they are excluded by `.gitignore`.
+- Do not commit passwords, tokens, or keys.
+- Shell scripts should start with `#!/usr/bin/env bash` or `#!/bin/bash` and pass `shellcheck`.
+- Update `CHANGELOG.md` when a change affects users.
 
 ## License
 
-By submitting a contribution, you agree that your code will be release under the project's license
+By submitting a contribution, you agree that your code will be released under the project's license.
