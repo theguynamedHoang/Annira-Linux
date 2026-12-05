@@ -10,7 +10,7 @@
 
 ## 2. Download ISO file and check
 
-Download `annira-linux-offv1.0-nogiru-xenus-amd64.iso` from [GitHub Releases](https://github.com/theguynamedHoang/Annira-Linux/releases), and download [`SHA256SUMS`](../SHA256SUMS) from this repository. Put both files in the same directory.
+Download iso file from [GitHub Releases](https://github.com/theguynamedHoang/Annira-Linux/releases), and download [`SHA256SUMS`](../SHA256SUMS) from this repository. Put both files in the same directory.
 
 Verify the ISO on Linux:
 
@@ -23,7 +23,7 @@ The result should be `OK`. If it reports `FAILED`, download the ISO again.
 On Windows (PowerShell):
 
 ```powershell
-Get-FileHash .\annira-linux-offv1.0-nogiru-xenus-amd64.iso -Algorithm SHA256
+Get-FileHash .\<iso-file>.iso -Algorithm SHA256
 ```
 
 Compare the `Hash` value with the digest before the filename in `SHA256SUMS`.
@@ -49,7 +49,7 @@ lsblk
 Write ISO File (Change '/dev/sdc' to your actual USB Drive)
 
 ```bash
-sudo dd if=annira-linux.iso of=/dev/sdc bs=4M status=progress conv=fsync
+sudo dd if=<iso-file>.iso of=/dev/sdc bs=4M status=progress conv=fsync
 sync
 ```
 ## 4. Boot from USB
